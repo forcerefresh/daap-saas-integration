@@ -6,7 +6,8 @@ SAAS platform integration for the DAAP editor. This private repo lives at `daap/
 
 ```
 integration/saas/
-├── vite.config.ts              # SAAS build entry — sets root to daap/, @platform to this dir
+├── package.json                # build/dev scripts
+├── vite.config.ts              # SAAS build config — delegates to daap root
 ├── .env                        # SAAS environment variables (API URLs, Recaptcha key, etc.)
 ├── platform-flags.ts           # IPlatformFlags values for SAAS
 ├── application.tsx             # Entry: imports @daap/application-saas
@@ -28,48 +29,49 @@ integration/saas/
 
 ## How it works
 
-`vite.config.ts` sets:
-- `root: daapRoot` — Vite builds from `daap/index.html`
-- `@platform` alias → this directory — all `@platform/hooks/...` imports resolve here
-- `@daap` alias → `daap/src/` — lets hooks import daap-internal types
-- `envDir` → this directory — loads `.env` with SAAS secrets
+Scripts run `vite` from `daap/` root using daap's `node_modules`, passing this directory's `vite.config.ts` explicitly via `--config`. The `@platform` alias points to this directory so all `@platform/hooks/...` imports resolve to the SAAS implementations here.
 
-The build is triggered from this repo, not from daap. The `daap` repo has no knowledge of SAAS.
+The `daap` repo has no knowledge of SAAS — the build is always triggered from this repo.
 
 ## Prerequisites
 
-- Node.js 18+, Yarn
-- `daap/` checked out at `../` relative to this repo (i.e., `daap/integration/saas/`)
-- No separate `node_modules` — uses daap's dependency tree via the `root` setting
+- Node.js 18+
+- `daap/` dependencies installed: `cd daap && yarn install`
+- No separate `node_modules` needed here
 
 ## Setup
 
-From `daap/`:
 ```sh
+# From daap/ root, check out this repo into the expected location
 git clone git@github.com:forcerefresh/daap-saas-integration.git integration/saas
 ```
 
-## Building
+## Commands
 
-From this directory:
 ```sh
 cd daap/integration/saas
-npx vite build
+
+npm run dev      # Vite HMR dev server at http://localhost:3001
+npm run build    # production build → daap/dist/index.js
 ```
 
-Or add a script to daap's `package.json` for convenience:
-```sh
-cd daap && node -e "require('child_process').execSync('vite build', {cwd: 'integration/saas', stdio: 'inherit'})"
-```
-
-## Local development (SAAS)
+## Local development
 
 ```sh
-# From daap/integration/saas
-npx vite serve   # Vite HMR dev server, runs on port 3001
+cd daap/integration/saas
+npm run dev
 ```
 
-Then open `http://localhost:3001`.
+Open `http://localhost:3001`. Changes to any file in `daap/src/` or `integration/saas/` trigger instant HMR.
+
+## Production build (used by CI)
+
+```sh
+cd daap/integration/saas
+npm run build
+```
+
+Output: `daap/dist/index.js` — served by `daap-server` as the SAAS editor bundle.
 
 ## Environment variables (`.env`)
 
@@ -82,8 +84,6 @@ Then open `http://localhost:3001`.
 | `VITE_APP_LOGGER_LEVEL_*` | Logger verbosity per domain |
 
 ## Platform flags
-
-SAAS platform flags (`platform-flags.ts`):
 
 | Flag | SAAS value | Description |
 |---|---|---|
