@@ -2,7 +2,7 @@
   "name": "daap-saas-integration",
   "private": true,
   "scripts": {
-    "build": "NODE_OPTIONS=--max-old-space-size=4096 ../../node_modules/.bin/vite build",
-    "dev": "../../node_modules/.bin/vite"
+    "build": "cd ../.. && NODE_OPTIONS=--max-old-space-size=4096 node_modules/.bin/vite build --config integration/saas/vite.config.ts",
+    "dev": "cd ../.. && node_modules/.bin/vite --config integration/saas/vite.config.ts"
   }
 }
