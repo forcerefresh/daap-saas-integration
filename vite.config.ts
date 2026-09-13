@@ -1,15 +1,14 @@
 import { defineConfig } from "vite";
 import path from "path";
-import { createSharedConfig } from "../daap/vite.shared.config";
+import { createSharedConfig } from "../../vite.shared.config";
 
-const saasRoot = __dirname;
-const daapRoot = path.resolve(saasRoot, "../daap");
+const daapRoot = path.resolve(__dirname, "../../");
 
 export default defineConfig({
   root: daapRoot,
   ...createSharedConfig({
-    platformDir: saasRoot,
+    platformDir: __dirname,
     daapSrcDir: path.join(daapRoot, "src"),
-    envDir: saasRoot,
+    envDir: __dirname,
   }),
 });
