@@ -1,0 +1,149 @@
+import {
+  MediaDataInfo,
+  ImageData,
+  MediaType,
+  SaaSMediaData,
+} from "webslider-sdk/lib/common/i-media-types";
+import {
+  blobToBase64,
+  file2Base64,
+  getImageVideoFromFile,
+  textFile2Text,
+} from "@daap/utils/doom-utils/video";
+import { resizeFile } from "@daap/integration/components/my-image-select/my-images-utils";
+import { logger } from "webslider-sdk/lib/utils/logger/logger";
+import axios from "axios";
+import { isEmpty } from "lodash-es";
+import { Pagination } from "@daap/types/pagination";
+import { addStyle } from "@daap/utils/doom-utils/css-utils";
+import { createFontPreviewImage } from "@daap/utils/doom-utils/font-utils";
+import { delayPromise } from "@daap/utils/common/delay-utils";
+
+export const useMyMediaHook = () => {
+  const upload = async (
+    type: MediaType,
+    file: File,
+    fileMetadata: MediaDataInfo,
+  ): Promise<{ status: "OK" | "ERROR"; errorMessage?: string }> => {
+    logger.app.log(type, fileMetadata);
+
+    let fileBase64: string = "";
+    let previewImageBase64: string | undefined;
+    let videoSize: { width: number; height: number } | undefined = undefined;
+
+    if (type === "image") {
+      fileBase64 = await file2Base64(file);
+    } else if (type === "font") {
+      fileBase64 = await file2Base64(file);
+    } else if (type === "video") {
+      fileBase64 = await file2Base64(file);
+      const { blob, size } = await getImageVideoFromFile(file);
+      const blobBase64 = await blobToBase64(blob!);
+      videoSize = size;
+      previewImageBase64 = "data:image/jpeg;base64," + blobBase64;
+    } else if (type === "vector" || type === "svg-mask") {
+      videoSize = { width: 100, height: 100 };
+      let svgString = await textFile2Text(file);
+
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(svgString, "text/html");
+
+      const viewBox = doc.querySelector("svg")?.getAttribute("viewBox");
+      if (viewBox) {
+        const rect = viewBox.split(" ");
+        videoSize = { width: parseInt(rect[2]), height: parseInt(rect[3]) };
+      }
+
+      fileBase64 = btoa(svgString);
+    }
+
+    const json = {
+      previewImageBase64,
+      fileBase64,
+      name: fileMetadata.name,
+      description: fileMetadata.description,
+      tags: fileMetadata.tags,
+      filename: fileMetadata.filename,
+      size: videoSize,
+    };
+
+    let response: any;
+    try {
+      response = await axios.post(`/api/v1/medias/${type}`, json);
+    } catch (ex: any) {
+      return { status: "ERROR", errorMessage: ex?.response?.data?.message };
+    }
+
+    if (type === "font") {
+      const mediaSizes = JSON.parse(response.data.data.addedMedia.mediaSizes);
+      const fontFilename = mediaSizes.find(
+        (item: any) => item.sizeType === "original",
+      ).sourceFilename;
+      const fontUrl = `/api/v1/media/${fontFilename}`;
+
+      addStyle(`
+        @font-face{
+          font-family: "${response.data.data.addedMedia.name}";
+          src: url("${fontUrl}");
+        }
+      `);
+
+      await delayPromise(200);
+      await delayPromise(200);
+      await delayPromise(200);
+      await delayPromise(200);
+      await delayPromise(200);
+
+      const imageBlob = await createFontPreviewImage({
+        url: fontUrl,
+        name: response.data.data.addedMedia.name,
+        type: response.data.data.addedMedia.format,
+        holder: document.querySelector("#daap-font-preview-holder"),
+      });
+
+      if (imageBlob) {
+        const previewImageBase64 = await blobToBase64(imageBlob);
+        const previevJson = { previewImageBase64 };
+        await axios.patch(
+          `/api/v1/medias/${type}/${response.data.data.addedMedia.id}`,
+          previevJson,
+        );
+      }
+    }
+    return { status: "OK" };
+  };
+
+  const fetchMedias = async (props: {
+    type: MediaType;
+    from: number;
+    tag?: string;
+    search?: string;
+    perPage?: number;
+  }): Promise<{ pagination: Pagination; data: ImageData[] }> => {
+    const { type, from, tag, search, perPage } = props;
+
+    return axios
+      .get(`/api/v1/medias/${type}`, {
+        params: {
+          page: from,
+          limit: perPage,
+          ...(!isEmpty(search) ? { search } : {}),
+        },
+      })
+      .then((response) => response.data);
+  };
+
+  const deleteMedias = async (
+    type: MediaType,
+    ids: string[],
+  ): Promise<{ response: { status: "SUCCESS" | "ERROR"; id: string }[] }> => {
+    try {
+      await axios.delete(`/api/v1/media/${ids[0]}`);
+      return { response: [{ status: "SUCCESS", id: ids[0] }] };
+    } catch (ex) {}
+
+    return { response: [{ status: "ERROR", id: ids[0] }] };
+  };
+
+  return { upload, fetchMedias, deleteMedias };
+};
