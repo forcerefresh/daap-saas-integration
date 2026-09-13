@@ -1,17 +1,8 @@
 import axios from "axios";
 import { IPlugin } from "webslider-sdk/lib/plugins/i-plugin";
 import { registerPlugin } from "webslider-sdk/lib/plugins/plugins-register";
-
-export interface IServerPlugin {
-  id: string;
-  type: string;
-  version: string;
-  name: string;
-  description?: string;
-  logoUrl?: string;
-  scriptUrl: string;
-  isBuiltIn?: boolean;
-}
+import type { IServerPlugin } from "@daap/integration/hooks/plugins-hook/wp-use-plugins-hook";
+export type { IServerPlugin };
 
 function loadPluginScript(scriptUrl: string): Promise<void> {
   return new Promise((resolve, reject) => {
