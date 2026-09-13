@@ -9,4 +9,7 @@ export const platformFlags: IPlatformFlags = {
   hasWpSaveButton: false,
   hasWpHomePage: false,
   hasWpContainerClass: false,
+  requiresAuth: true,
+  hasUserAccount: true,
+  hasPendingTemplateRedirect: true,
 };
