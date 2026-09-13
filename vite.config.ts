@@ -10,5 +10,6 @@ export default defineConfig({
     platformDir: __dirname,
     daapSrcDir: path.join(daapRoot, "src"),
     envDir: __dirname,
+    inputHtml: path.join(__dirname, "index.html"),
   }),
 });
