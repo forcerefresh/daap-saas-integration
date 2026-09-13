@@ -51,15 +51,15 @@ git clone git@github.com:forcerefresh/daap-saas-integration.git integration/saas
 ```sh
 cd daap/integration/saas
 
-npm run dev      # Vite HMR dev server at http://localhost:3001
-npm run build    # production build → daap/dist/index.js
+yarn dev      # Vite HMR dev server at http://localhost:3001
+yarn build    # production build → daap/dist/index.js
 ```
 
 ## Local development
 
 ```sh
 cd daap/integration/saas
-npm run dev
+yarn dev
 ```
 
 Open `http://localhost:3001`. Changes to any file in `daap/src/` or `integration/saas/` trigger instant HMR.
@@ -68,7 +68,7 @@ Open `http://localhost:3001`. Changes to any file in `daap/src/` or `integration
 
 ```sh
 cd daap/integration/saas
-npm run build
+yarn build
 ```
 
 Output: `daap/dist/index.js` — served by `daap-server` as the SAAS editor bundle.
