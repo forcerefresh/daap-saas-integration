@@ -7,12 +7,9 @@ import {
 } from "webslider-sdk/lib/objects/objects-register";
 import axios from "axios";
 import { isEmpty } from "lodash-es";
-import type { components } from "@daap/types/api";
+import { IProjectHook, Project, Pagination } from "@daap/integration/core/i-hooks";
 
-type Project = components["schemas"]["Project"];
-type Pagination = components["schemas"]["Pagination"];
-
-export const useProjectHook = () => {
+export const useProjectHook = (): IProjectHook => {
   const getProject = (id: string): Promise<Project> => {
     return axios
       .get(`/api/v1/projects/${id}`)

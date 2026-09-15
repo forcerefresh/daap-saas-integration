@@ -2,16 +2,17 @@ import { ImageData, MediaType } from "webslider-sdk/lib/common/i-media-types";
 import axios from "axios";
 import { isEmpty } from "lodash-es";
 import { Pagination } from "@daap/types/pagination";
+import { ILibraryMediaHook } from "@daap/integration/core/i-hooks";
 
-export const useLibraryMediaHook = () => {
+export const useLibraryMediaHook = (): ILibraryMediaHook => {
   const fetchLibraryMedias = async (props: {
     type: MediaType;
     from: number;
-    tag?: string;
+    tags?: string[];
     search?: string;
     perPage?: number;
   }): Promise<{ pagination: Pagination; data: ImageData[] }> => {
-    const { type, from, tag, search, perPage } = props;
+    const { type, from, search, perPage } = props;
 
     return axios
       .get(`/api/v1/library-medias/${type}`, {

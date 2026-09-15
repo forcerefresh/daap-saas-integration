@@ -18,8 +18,9 @@ import { Pagination } from "@daap/types/pagination";
 import { addStyle } from "@daap/utils/doom-utils/css-utils";
 import { createFontPreviewImage } from "@daap/utils/doom-utils/font-utils";
 import { delayPromise } from "@daap/utils/common/delay-utils";
+import { IMyMediaHook } from "@daap/integration/core/i-hooks";
 
-export const useMyMediaHook = () => {
+export const useMyMediaHook = (): IMyMediaHook => {
   const upload = async (
     type: MediaType,
     file: File,
@@ -116,11 +117,11 @@ export const useMyMediaHook = () => {
   const fetchMedias = async (props: {
     type: MediaType;
     from: number;
-    tag?: string;
+    tags?: string[];
     search?: string;
     perPage?: number;
   }): Promise<{ pagination: Pagination; data: ImageData[] }> => {
-    const { type, from, tag, search, perPage } = props;
+    const { type, from, search, perPage } = props;
 
     return axios
       .get(`/api/v1/medias/${type}`, {

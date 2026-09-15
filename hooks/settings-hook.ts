@@ -1,11 +1,12 @@
 import axios from "axios";
 import type { components } from "@daap/types/api";
 import { scaleApp } from "@daap/integration/hooks/settings-hook/utils";
+import { ISettingsHook } from "@daap/integration/core/i-hooks";
 
 type Settings = components["schemas"]["Settings"];
 type PublishSettings = components["schemas"]["PublishSettings"];
 
-export const useSettingsHook = () => {
+export const useSettingsHook = (): ISettingsHook => {
   const getSettings = (_id?: string): Promise<Settings> => {
     return axios.get(`/api/v1/settings`).then((response) => response.data);
   };

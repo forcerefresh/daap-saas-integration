@@ -1,6 +1,7 @@
 import axios from "axios";
+import { IAIHook } from "@daap/integration/core/i-hooks";
 
-export const useAIHook = () => {
+export const useAIHook = (): IAIHook => {
   const textQuery = (props: {
     query: string;
     template: string;

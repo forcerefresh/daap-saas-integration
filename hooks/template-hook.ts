@@ -7,12 +7,9 @@ import {
 } from "webslider-sdk/lib/objects/objects-register";
 import axios from "axios";
 import { isEmpty } from "lodash-es";
-import type { components } from "@daap/types/api";
+import { ITemplateHook, Template, Pagination } from "@daap/integration/core/i-hooks";
 
-type Template = components["schemas"]["Template"];
-type Pagination = components["schemas"]["Pagination"];
-
-export const useTemplateHook = () => {
+export const useTemplateHook = (): ITemplateHook => {
   const getTemplate = (id: string): Promise<Template> => {
     return axios
       .get(`/api/v1/templates/${id}`)

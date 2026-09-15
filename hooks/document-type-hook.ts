@@ -1,6 +1,7 @@
 import axios from "axios";
+import { IDocumentsTypeHook } from "@daap/integration/core/i-hooks";
 
-export const useDocumentsTypeHook = () => {
+export const useDocumentsTypeHook = (): IDocumentsTypeHook => {
   const getDocumentTypeTree = (): Promise<{ documents: Document[] }> => {
     return axios
       .get(`/api/v1/generator/documents-type-tree`)

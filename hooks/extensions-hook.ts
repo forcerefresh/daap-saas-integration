@@ -1,7 +1,8 @@
 import { IExtensionItem } from "webslider-sdk/lib/objects/i-extensions";
 import axios from "axios";
+import { IExtensionsHook } from "@daap/integration/core/i-hooks";
 
-export const useExtensionsHook = () => {
+export const useExtensionsHook = (): IExtensionsHook => {
   const getExtensions = (
     from: number,
     search?: string,

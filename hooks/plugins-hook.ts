@@ -1,7 +1,7 @@
 import axios from "axios";
 import { IPlugin } from "webslider-sdk/lib/plugins/i-plugin";
 import { registerPlugin } from "webslider-sdk/lib/plugins/plugins-register";
-import type { IServerPlugin } from "@daap/integration/hooks/plugins-hook/wp-use-plugins-hook";
+import { IPluginsHook, IServerPlugin } from "@daap/integration/core/i-hooks";
 export type { IServerPlugin };
 
 function loadPluginScript(scriptUrl: string): Promise<void> {
@@ -31,7 +31,7 @@ async function loadAndRegisterPlugin(
   }
 }
 
-export const usePluginsHook = () => {
+export const usePluginsHook = (): IPluginsHook => {
   const loadPlugins = async (): Promise<void> => {
     const response = await axios.get<{ data: IServerPlugin[] }>(
       "/api/v1/plugins",

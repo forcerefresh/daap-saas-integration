@@ -55,7 +55,7 @@ const Editor = (props: ReturnType<typeof mapStateToProps>) => {
               <div className={cx(css.main, "daap-forcerefresh-app")}>
                 <MobileRestriction />
                 <div>
-                  <MainHeader className={css.saasHeader} />
+                  <MainHeader className={css.header} />
                   <App className={css.editor} />
                 </div>
               </div>
