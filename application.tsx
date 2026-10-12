@@ -5,7 +5,6 @@ import ReactDOM from "react-dom";
 import App from "@daap/App";
 import { IStore, store } from "@daap/store/store";
 import { connect, Provider } from "react-redux";
-import * as serviceWorker from "@daap/serviceWorker";
 import { IntegrationContextProvider, useAppRootSelector } from "@daap/integration";
 import "@daap/objects/register-object";
 import "@daap/objects/font-preloader";
@@ -28,7 +27,7 @@ import MainHeader from "@daap/integration/components/main-header/SassMainHeader"
 import { HotkeysProvider, PortalProvider } from "@blueprintjs/core";
 import { ExportProvider } from "@daap/utils/export-provider/ExportProvider";
 import SearchPage from "@daap/pages/search/search";
-import "@daap/AppNew.scss";
+import "@daap/global.scss";
 import MobileRestriction from "@daap/integration/components/mobile-restriction/MobileRestriction";
 import { IGlobals } from "@daap/globals";
 
@@ -102,7 +101,6 @@ ReactDOM.render(
   document.getElementById((data.useAppRootSelector as any)()),
 );
 
-serviceWorker.unregister();
 
 if (!global.WebSlider_GlobalScope) {
   global.WebSlider_GlobalScope = {};

@@ -1,0 +1,11 @@
+.contextMenu {
+  :global {
+    a,
+    a:hover,
+    a:visited,
+    a:active {
+      color: unset;
+      text-decoration: unset;
+    }
+  }
+}

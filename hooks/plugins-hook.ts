@@ -36,7 +36,7 @@ export const usePluginsHook = (): IPluginsHook => {
     const response = await axios.get<{ data: IServerPlugin[] }>(
       "/api/v1/plugins",
     );
-    const serverPlugins = response.data.data;
+    const serverPlugins = response.data.data ?? [];
 
     for (const serverPlugin of serverPlugins) {
       try {

@@ -11,7 +11,7 @@ export const useExtensionsHook = (): IExtensionsHook => {
     apiKey?: string,
   ): Promise<{ data: IExtensionItem[] }> => {
     return axios.get(`/api/v1/available-extensions`).then((response) => {
-      return { data: response.data };
+      return { data: response.data.data ?? [] };
     });
   };
 

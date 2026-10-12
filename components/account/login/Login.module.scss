@@ -1,0 +1,106 @@
+@import "../../../../../src/theme.scss";
+
+.login {
+  //  background: $daap-bg-primary-dark;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+
+  padding-bottom: 20px;
+
+  position: relative;
+
+  :global {
+    .bp5-form-group {
+      width: 100%;
+    }
+  }
+}
+
+.container {
+  max-width: 350px;
+  flex: 1;
+}
+
+.containerEmailSent {
+  max-width: 390px;
+  flex: 1;
+}
+
+// .blueButton {
+//   background-color: #3b5998 !important;
+//   color: white !important;
+// }
+
+.greenButton {
+  background-color: #2e9630 !important;
+  color: white !important;
+}
+
+.whiteButton {
+  background-color: white !important; // #dd4b39 !important;
+  color: black !important;
+  display: block;
+  text-align: center;
+}
+
+.buttonAnchor {
+  display: flex;
+  width: 100%;
+  text-decoration: none !important;
+}
+
+.btn {
+  width: 100%;
+  display: block;
+  // align-items: center;
+  // justify-content: center;
+  margin-top: 30px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  margin: 5px 0;
+  font-size: 17px;
+  line-height: 20px;
+  text-decoration: none;
+  box-sizing: border-box;
+  background-color: lightgray;
+
+  :global {
+    svg {
+      margin-right: 10px;
+    }
+    .bp5-button-text {
+      display: flex;
+      // justify-content: center;
+      align-items: center;
+    }
+  }
+  > svg {
+    margin-right: 10px;
+  }
+}
+
+.btn:hover {
+  opacity: 1;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.errorMessage {
+  color: #ff5555 !important;
+  margin: 10px 0;
+  text-align: left;
+}
+
+.backToTemplatesHolder {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+}
