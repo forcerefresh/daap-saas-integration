@@ -53,7 +53,7 @@ const Editor = (props: ReturnType<typeof mapStateToProps>) => {
             <PreviewTimelineContextProvider>
               <div className={cx(css.main, "daap-forcerefresh-app")}>
                 <MobileRestriction />
-                <div>
+                <div style={{ flex: "1 1 auto", display: "flex", flexDirection: "column", minHeight: 0 }}>
                   <MainHeader className={css.header} />
                   <App className={css.editor} />
                 </div>
