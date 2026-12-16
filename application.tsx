@@ -22,6 +22,7 @@ import {
 } from "webslider-sdk/lib/animations/animations-register";
 import { registerPlugin } from "webslider-sdk/lib/plugins/plugins-register";
 import { PagePreviewInternal } from "@daap/panels/pages-simplified/PagePreview";
+import { generateImages } from "@daap/utils/image-generator/image-generator-utils";
 import css from "@daap/App.module.scss";
 import MainHeader from "@daap/integration/components/main-header/SassMainHeader";
 import { HotkeysProvider, PortalProvider } from "@blueprintjs/core";
@@ -110,6 +111,7 @@ global.WebSlider_GlobalScope.registerExternalObject = registerExternalObject;
 global.WebSlider_GlobalScope.unregisterObject = unregisterObject;
 global.WebSlider_GlobalScope.getAppObjectDefinition = getAppObjectDefinition;
 global.WebSlider_GlobalScope.PagePreviewInternal = PagePreviewInternal;
+global.WebSlider_GlobalScope.generateImages = generateImages;
 global.WebSlider_GlobalScope.registerExternalAnimation = registerExternalAnimation;
 global.WebSlider_GlobalScope.unregisterAnimation = unregisterAnimation;
 global.WebSlider_GlobalScope.registerPlugin = registerPlugin;
