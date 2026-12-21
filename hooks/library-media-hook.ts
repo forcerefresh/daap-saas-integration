@@ -30,7 +30,7 @@ export const useLibraryMediaHook = (): ILibraryMediaHook => {
     ids: string[]
   ): Promise<{ response: { status: "SUCCESS" | "ERROR"; id: string }[] }> => {
     try {
-      await axios.delete(`/api/v1/library-media/${ids[0]}`);
+      await axios.delete(`/api/v1/library-medias/${ids[0]}`);
       return { response: [{ status: "SUCCESS", id: ids[0] }] };
     } catch (ex) {}
 
